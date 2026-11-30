@@ -9,6 +9,7 @@
         profile.workstation
         hw.gpu.nvidia
         hw.yubikey.u2f
+        hw.razer
         wm.plasma
 
         desktop.gaming
@@ -57,6 +58,7 @@
         users.users.mm.extraGroups = [
           "gamemode"
           "lp"
+          "openrazer"
           "scanner"
           "wireshark"
         ];
