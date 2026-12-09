@@ -10,26 +10,26 @@
         port = 8501;
       in
       {
-        nixpkgs.overlays = [
-          (_final: prev: {
-            ncps = prev.ncps.overrideAttrs (old: {
-              src = old.src.overrideAttrs {
-                tag = "v0.10.0-rc16";
-                hash = "sha256-b8cYpPkJYmt0WJiTtuSsNqbGKViok6zPHpQHTBc9wZc=";
-              };
-              vendorHash = "sha256-vhwuUkqU9oWHtKT3BELa1v+QPmYsw+11AK/1KMtO9l0=";
-              postInstall = ''
-                mkdir -p $out/share/ncps
-                wrapProgram $out/bin/ncps --set XZ_BINARY_PATH ${prev.lib.getExe' prev.xz "xz"}
-              '';
-              doCheck = false;
-            });
-          })
-        ];
+        # nixpkgs.overlays = [
+        #   (_final: prev: {
+        #     ncps = prev.ncps.overrideAttrs (old: {
+        #       src = old.src.overrideAttrs {
+        #         tag = "v0.10.0-rc16";
+        #         hash = "sha256-b8cYpPkJYmt0WJiTtuSsNqbGKViok6zPHpQHTBc9wZc=";
+        #       };
+        #       vendorHash = "sha256-vhwuUkqU9oWHtKT3BELa1v+QPmYsw+11AK/1KMtO9l0=";
+        #       postInstall = ''
+        #         mkdir -p $out/share/ncps
+        #         wrapProgram $out/bin/ncps --set XZ_BINARY_PATH ${prev.lib.getExe' prev.xz "xz"}
+        #       '';
+        #       doCheck = false;
+        #     });
+        #   })
+        # ];
 
-        systemd.services.ncps.preStart = lib.mkForce ''
-          ${lib.getExe cfg.package} migrate up --cache-database-url ${cfg.cache.databaseURL}
-        '';
+        # systemd.services.ncps.preStart = lib.mkForce ''
+        #   ${lib.getExe cfg.package} migrate up --cache-database-url ${cfg.cache.databaseURL}
+        # '';
 
         services = {
           ncps = {
