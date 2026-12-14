@@ -92,11 +92,11 @@
         "utils": "utils"
       },
       "locked": {
-        "lastModified": 1796925338,
-        "narHash": "sha256-qXGanHYAkL9Jrm1B95Objemsn1XQRIwNNgLMizboyeM=",
+        "lastModified": 1797269416,
+        "narHash": "sha256-kOsxcpzWUT68U0WxUbkYLR209opCydyDJRb2/jpbptI=",
         "owner": "serokell",
         "repo": "deploy-rs",
-        "rev": "56ceacc7431bf090cfdb7ac397b95bc0c5d47f9a",
+        "rev": "07701b40fba193c5c924ad3687f22ee964dcf316",
         "type": "github"
       },
       "original": {
