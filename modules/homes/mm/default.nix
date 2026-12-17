@@ -12,8 +12,14 @@
       {
         home.file = {
           ".editorconfig".source = inputs.self + /dotfiles/editorconfig/editorconfig;
+
           ".local/bin/mosh" = {
             source = inputs.self + /dotfiles/bin/mosh;
+            executable = true;
+          };
+
+          ".local/bin/lsiommu" = {
+            source = inputs.self + /dotfiles/bin/lsiommu;
             executable = true;
           };
         };
