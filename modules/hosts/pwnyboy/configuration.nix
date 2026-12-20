@@ -10,12 +10,13 @@
       hw.gpu.intel
 
       svc.cockpit
+      svc.forgejo
       svc.ncps
       virt.docker
     ];
 
     nixos =
-      { config, ... }:
+      { config, lib, ... }:
       let
         secrets = config.sops.secrets;
       in
@@ -126,6 +127,26 @@
             "https://pwnyboy.com"
           ];
 
+          forgejo-runner = {
+            instances.default = {
+              enable = true;
+              runtimes.host = true;
+              secrets.server.connections."localhost".token_url = secrets.forgejo-runner-token.path;
+
+              settings = {
+                runner.labels = [
+                  "native:host"
+                ];
+
+                server.connections.localhost = {
+                  url = "https://localhost:3000";
+                  uuid = "3e6f733a-7192-4297-8d65-3746d597429a";
+                };
+              };
+
+            };
+          };
+
           pipewire.enable = false;
 
           nfs.server = {
@@ -147,6 +168,17 @@
             "docker/config".use_template = [ "default" ];
           };
         };
+
+        systemd.services.forgejo.preStart =
+          let
+            cfg = config.services.forgejo;
+            cmd = "${lib.getExe cfg.package} admin user";
+          in
+          ''
+            ${cmd} change-password --username forgejo --password "$(tr -d '\n' < ${secrets.forgejo-admin-passwd.path})" || true
+            ${cmd} change-password --username mm --password "$(tr -d '\n' < ${secrets.forgejo-mm-passwd.path})" || true
+          '';
+
 
         users.users.mm.extraGroups = [
           "libvirtd"
