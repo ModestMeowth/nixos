@@ -15,11 +15,8 @@
         { pkgs, ... }:
         {
           home.packages = with pkgs; [
-            gnome-calculator
             imv
             libnotify
-            nautilus
-            nautilus-open-any-terminal
             ncdu
             signal-desktop
             wiremix
